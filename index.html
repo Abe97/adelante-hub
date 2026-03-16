@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Adelante · Digital Tools</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --red: #E8192C;
+      --dark: #111111;
+      --dark2: #1a1a1a;
+      --dark3: #222222;
+      --border: #2e2e2e;
+      --muted: #888888;
+      --white: #FFFFFF;
+    }
+
+    body {
+      background: var(--dark);
+      color: var(--white);
+      font-family: 'Inter', system-ui, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      position: sticky;
+      top: 0;
+      background: rgba(17,17,17,0.92);
+      backdrop-filter: blur(12px);
+      z-index: 50;
+    }
+
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-badge {
+      background: var(--red);
+      color: var(--white);
+      font-weight: 900;
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 5px;
+    }
+
+    .brand-subtitle {
+      color: var(--muted);
+      font-size: 12px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .header-count {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 72px 24px 56px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 32px;
+    }
+
+    .section-diamond {
+      color: var(--red);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.15em;
+    }
+
+    .section-title {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.2em;
+      color: var(--muted);
+      text-transform: uppercase;
+    }
+
+    .section-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    .hero h1 {
+      font-size: clamp(40px, 7vw, 64px);
+      font-weight: 900;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--red); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.7;
+      max-width: 440px;
+    }
+
+    /* ── Tools Section ── */
+    .tools-section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 100px;
+    }
+
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 16px;
+    }
+
+    /* ── Tool Card ── */
+    .tool-card {
+      background: var(--dark2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 28px;
+      cursor: pointer;
+      transition: border-color 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    .tool-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: var(--red);
+      transform: scaleX(0);
+      transition: transform 0.25s ease;
+      transform-origin: left;
+    }
+
+    .tool-card:hover {
+      border-color: #3e3e3e;
+      transform: translateY(-3px);
+    }
+
+    .tool-card:hover::before { transform: scaleX(1); }
+    .tool-card:active { transform: translateY(0); }
+
+    .tool-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      margin-bottom: 20px;
+      flex-shrink: 0;
+    }
+
+    .tool-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      padding: 3px 9px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      width: fit-content;
+    }
+
+    .tool-tag.iframe { border: 1px solid var(--border); color: var(--muted); }
+    .tool-tag.external { border: 1px solid #60a5fa; color: #60a5fa; }
+
+    .tool-name {
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      margin-bottom: 8px;
+    }
+
+    .tool-desc {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.65;
+      margin-bottom: 28px;
+      flex: 1;
+    }
+
+    .tool-cta {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .tool-cta .arrow {
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .tool-card:hover .tool-cta .arrow { transform: translateX(5px); }
+
+    /* ── Modal ── */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.88);
+      z-index: 200;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .modal-overlay.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      background: var(--dark);
+      flex-shrink: 0;
+      gap: 16px;
+    }
+
+    .modal-title {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .modal-title-text {
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .modal-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-close {
+      background: var(--dark3);
+      border: 1px solid var(--border);
+      color: var(--white);
+      width: 36px;
+      height: 36px;
+      border-radius: 7px;
+      cursor: pointer;
+      font-size: 15px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+      line-height: 1;
+    }
+
+    .modal-close:hover { background: var(--red); border-color: var(--red); }
+
+    .modal-body {
+      flex: 1;
+      overflow: hidden;
+      background: var(--dark);
+    }
+
+    .modal-body iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+
+    /* ── Footer ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 24px;
+      text-align: center;
+    }
+
+    footer span {
+      color: #333;
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      .hero { padding: 48px 16px 40px; }
+      .tools-section { padding: 0 16px 72px; }
+      header { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="header-inner">
+      <div class="header-left">
+        <span class="brand-badge">ADELANTE</span>
+        <span class="brand-subtitle">Digital Tools</span>
+      </div>
+      <span class="header-count">4 STRUMENTI</span>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="section-header">
+      <span class="section-diamond">◆</span>
+      <span class="section-title">Hub</span>
+      <div class="section-line"></div>
+    </div>
+    <h1>TUTTI I<br><span>TUOI TOOL.</span></h1>
+    <p>Un unico posto per accedere a tutti gli strumenti digitali Adelante — veloci, precisi, senza distrazioni.</p>
+  </section>
+
+  <!-- Tools Grid -->
+  <section class="tools-section">
+    <div class="section-header">
+      <span class="section-diamond">◆</span>
+      <span class="section-title">Strumenti</span>
+      <div class="section-line"></div>
+    </div>
+
+    <div class="tools-grid">
+
+      <!-- Revisione Testi -->
+      <div class="tool-card" onclick="openTool('revisione-testi')">
+        <div class="tool-icon">✕</div>
+        <span class="tool-tag iframe">INTEGRATO</span>
+        <div class="tool-name">Revisione Testi</div>
+        <div class="tool-desc">Claude legge i tuoi testi e trova ogni errore — grammatica, stile, coerenza. Senza pietà.</div>
+        <div class="tool-cta">Apri strumento <span class="arrow">→</span></div>
+      </div>
+
+      <!-- UTM Generator -->
+      <div class="tool-card" onclick="openTool('utm-generator')">
+        <div class="tool-icon">⬡</div>
+        <span class="tool-tag iframe">INTEGRATO</span>
+        <div class="tool-name">UTM Generator</div>
+        <div class="tool-desc">Genera link UTM precisi per ogni campagna. Traccia ogni sorgente, medium e contenuto.</div>
+        <div class="tool-cta">Apri strumento <span class="arrow">→</span></div>
+      </div>
+
+      <!-- Adelante PM -->
+      <div class="tool-card" onclick="openExternal('https://adelante-pm.vercel.app/')">
+        <div class="tool-icon">◈</div>
+        <span class="tool-tag external">ESTERNO</span>
+        <div class="tool-name">Adelante PM</div>
+        <div class="tool-desc">Il tuo project management dashboard. Gestisci progetti, task e deliverable in un colpo d'occhio.</div>
+        <div class="tool-cta">Apri in nuova scheda <span class="arrow">→</span></div>
+      </div>
+
+      <!-- UI Guidelines -->
+      <div class="tool-card" onclick="openTool('ui-guidelines')">
+        <div class="tool-icon">◉</div>
+        <span class="tool-tag iframe">INTEGRATO</span>
+        <div class="tool-name">UI Guidelines</div>
+        <div class="tool-desc">La styleguide ufficiale Adelante. Colori, tipografia, componenti — tutto in un documento di riferimento.</div>
+        <div class="tool-cta">Apri strumento <span class="arrow">→</span></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <span>Adelante Digital · Tools Hub v1.0 · 2026</span>
+  </footer>
+
+  <!-- Modal Overlay -->
+  <div class="modal-overlay" id="modal" onclick="handleOverlayClick(event)">
+    <div class="modal-header">
+      <div class="modal-title">
+        <span class="brand-badge" style="font-size:11px; padding:3px 8px;">ADELANTE</span>
+        <span class="modal-title-text" id="modal-title-text">Tool</span>
+      </div>
+      <div class="modal-actions">
+        <button class="modal-close" onclick="closeModal()" title="Chiudi">✕</button>
+      </div>
+    </div>
+    <div class="modal-body">
+      <iframe id="modal-iframe" src="" title="Adelante Tool" allow="clipboard-write" allowfullscreen></iframe>
+    </div>
+  </div>
+
+  <script>
+    const tools = {
+      'revisione-testi': {
+        title: 'Revisione Testi',
+        src: 'https://claude.site/public/artifacts/0707106b-1aa6-4e71-96a7-57dfff091a37/embed'
+      },
+      'utm-generator': {
+        title: 'UTM Generator',
+        src: 'https://claude.site/public/artifacts/3f4e435c-6c2d-4607-b8b8-f76b2ca64270/embed'
+      },
+      'ui-guidelines': {
+        title: 'UI Guidelines',
+        src: 'https://claude.site/public/artifacts/b9fd321a-df80-43c1-9975-298db0026d87/embed'
+      }
+    };
+
+    function openTool(id) {
+      const tool = tools[id];
+      if (!tool) return;
+      document.getElementById('modal-title-text').textContent = tool.title;
+      document.getElementById('modal-iframe').src = tool.src;
+      document.getElementById('modal').classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function openExternal(url) {
+      window.open(url, '_blank', 'noopener,noreferrer');
+    }
+
+    function closeModal() {
+      document.getElementById('modal').classList.remove('active');
+      document.body.style.overflow = '';
+      // Delay src clear to avoid flash
+      setTimeout(() => { document.getElementById('modal-iframe').src = ''; }, 250);
+    }
+
+    function handleOverlayClick(e) {
+      if (e.target === document.getElementById('modal')) closeModal();
+    }
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape') closeModal();
+    });
+  </script>
+
+</body>
+</html>
